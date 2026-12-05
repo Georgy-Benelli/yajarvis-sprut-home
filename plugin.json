@@ -1,0 +1,60 @@
+{
+  "id": "sprut-home",
+  "name": "Sprut.hub",
+  "description": "Управление устройствами Sprut.hub по названию и комнате. Для распознавания в домашней сети укажите адрес Vosk. В сборках с локальными командами можно сохранить обычный голосовой профиль. Инструкция по Vosk доступна в карточке плагина.",
+  "version": "0.2.3",
+  "api": 1,
+  "kind": "rust",
+  "main": "sprut-home",
+  "arch": "arm64",
+  "category": "home",
+  "icon": "home",
+  "provides": [
+    "tools",
+    "local_light",
+    "stt",
+    "commands",
+    "local_stt",
+    "local_command"
+  ],
+  "permissions": [],
+  "settings": [
+    {
+      "key": "host",
+      "type": "text",
+      "label": "Локальный IP Sprut.hub (можно с портом)",
+      "default": ""
+    },
+    {
+      "key": "token",
+      "type": "password",
+      "label": "Локальный пароль Sprut.hub",
+      "default": ""
+    },
+    {
+      "key": "vosk_url",
+      "type": "text",
+      "label": "Адрес Vosk",
+      "hint": "Локальный IP или ws://192.168.1.10:2700"
+    },
+    {
+      "key": "aliases",
+      "type": "textarea",
+      "label": "Дополнительные голосовые имена (по желанию)",
+      "hint": "Каждое устройство с новой строки. Например: Спальня / Лампочка Спальня = ночник, прикроватный свет. Можно использовать имена из хаба без заполнения этого поля."
+    }
+  ],
+  "actions": [
+    {
+      "id": "status",
+      "label": "Проверить подключение"
+    },
+    {
+      "id": "vosk",
+      "label": "Проверить Vosk"
+    }
+  ],
+  "min_core": "0.10.32",
+  "homepage": "https://github.com/Georgy-Benelli/yajarvis-sprut-home/blob/main/VOSK.md",
+  "wake_phrase": "домой"
+}

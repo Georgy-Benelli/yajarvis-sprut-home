@@ -1,0 +1,4 @@
+dist/
+jarvis-plugin-*.zip
+__pycache__/
+*.pyc
