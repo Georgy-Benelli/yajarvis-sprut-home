@@ -32,4 +32,4 @@
 
 ## Сборка
 
-В каталоге плагина выполните `go test ./...` и `python3 build.py`. Скрипт создаёт два установочных архива для ARM64 и ARMv7. Использован локальный протокол, описанный в [spruthub-tool](https://github.com/pikerr/spruthub-tool).
+В каталоге плагина выполните `go test ./...` и `python3 build.py`. Скрипт создаёт два установочных архива для ARM64 и ARMv7. Для Станций на Android: `python3 build.py android-arm64` (нужен Android NDK, переменная `ANDROID_NDK_HOME`). Использован локальный протокол, описанный в [spruthub-tool](https://github.com/pikerr/spruthub-tool).
