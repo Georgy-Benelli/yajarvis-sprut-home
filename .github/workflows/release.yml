@@ -24,3 +24,20 @@ jobs:
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" jarvis-plugin-arm64.zip jarvis-plugin-armv7.zip --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
           fi
+
+  # Отдельная задача: сбой сборки под Android не задерживает релиз arm64 и armv7.
+  android:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build
+        run: python3 build.py android-arm64
+      - name: Add to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" jarvis-plugin-android-arm64.zip --clobber
